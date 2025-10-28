@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Program Status Menikah dan Hak Pilih</title>
+</head>
+<body>
+<script>
+  let jumlahData = parseInt(prompt("Masukkan jumlah orang yang ingin diinput:"));
+  let tabel = `
+    <h2>Data Status Menikah dan Hak Pilih</h2>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Umur</th>
+        <th>Status Menikah</th>
+        <th>Kelayakan Memilih</th>
+      </tr>
+  `;
+
+  for (let i = 1; i <= jumlahData; i++) {
+    let nama = prompt("Masukkan nama orang ke-" + i + ":");
+    let umur = parseInt(prompt("Masukkan umur " + nama + ":"));
+    let statusMenikah = "";
+    let kelayakan = "";
+    
+    if (umur >= 17) {
+      statusMenikah = "Boleh menikah";
+      kelayakan = "Memiliki hak pilih";
+    } else if (umur >= 15) {
+      statusMenikah = "Belum boleh menikah";
+      kelayakan = "Memiliki hak pilih";
+    } else {
+      statusMenikah = "Belum boleh menikah";
+      kelayakan = "Belum memiliki hak pilih";
+    }
+
+    tabel += `
+      <tr>
+        <td>${i}</td>
+        <td>${nama}</td>
+        <td>${umur}</td>
+        <td>${statusMenikah}</td>
+        <td>${kelayakan}</td>
+      </tr>
+    `;
+  }
+
+  tabel += `</table>`;
+
+  document.write(tabel);
+</script>
+</body>
+</html>
